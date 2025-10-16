@@ -67,7 +67,7 @@ def parallelize_fla(
 
     # turn on per-block compile after AC wrapping and before FSDP
     if job_config.training.compile:
-        apply_compile(model)
+        model = apply_compile(model)
 
     if (
         parallel_dims.dp_shard_enabled or parallel_dims.cp_enabled
@@ -401,6 +401,7 @@ def apply_compile(model: nn.Module):
 
     logger.info("Compiling the entire model with torch.compile")
     model = torch.compile(model)
+    return model
 
 
 def apply_fsdp(
